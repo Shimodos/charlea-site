@@ -1,0 +1,23 @@
+---
+import { type Lang, pathFor, useT } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useT(lang);
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-line">
+  <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-9 text-sm text-muted sm:px-6">
+    <p class="flex items-center gap-2.5">
+      <img src="/favicon.svg" alt="" width="20" height="20" class="size-5" />
+      <span>Charlea · {t.footer.tagline} · © {year}</span>
+    </p>
+    <a href={pathFor(lang, 'privacy')} class="underline underline-offset-4 transition hover:text-ink">
+      {t.footer.privacy}
+    </a>
+  </div>
+</footer>

@@ -1,0 +1,72 @@
+---
+import '@fontsource-variable/onest';
+import '@fontsource-variable/unbounded';
+import '../styles/global.css';
+
+import { type Lang, LANGS, pathFor, useT } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  /** Which page this is, so the same page in the other language can be linked. */
+  page: '' | 'privacy';
+  title: string;
+  description: string;
+}
+
+const { lang, page, title, description } = Astro.props;
+const t = useT(lang);
+const url = (l: Lang) => new URL(pathFor(l, page), Astro.site).href;
+const ogImage = new URL('/og.png', Astro.site).href;
+---
+
+<!doctype html>
+<html lang={t.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url(lang)} />
+    {LANGS.map((l) => <link rel="alternate" hreflang={l} href={url(l)} />)}
+    <link rel="alternate" hreflang="x-default" href={url('ru')} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png" />
+    <link rel="apple-touch-icon" href="/icon-512.png" />
+    <meta name="theme-color" content="#fafaf7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0e1020" media="(prefers-color-scheme: dark)" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Charlea" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url(lang)} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1024" />
+    <meta property="og:image:height" content="500" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- A first-time visitor whose browser is in Ukrainian lands on the
+         Ukrainian page. Picking a language by hand is remembered and wins. -->
+    {lang === 'ru' && (
+      <script is:inline define:vars={{ target: pathFor('uk', page) }}>
+        try {
+          if (!localStorage.getItem('lang') && (navigator.language || '').toLowerCase().startsWith('uk')) {
+            location.replace(target + location.hash);
+          }
+        } catch (e) {}
+      </script>
+    )}
+  </head>
+  <body class="min-h-screen font-sans">
+    <slot />
+    <script is:inline>
+      document.querySelectorAll('[data-lang]').forEach(function (link) {
+        link.addEventListener('click', function () {
+          try {
+            localStorage.setItem('lang', link.getAttribute('data-lang'));
+          } catch (e) {}
+        });
+      });
+    </script>
+  </body>
+</html>

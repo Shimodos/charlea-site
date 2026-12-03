@@ -1,0 +1,16 @@
+---
+import Footer from '../../components/Footer.astro';
+import Landing from '../../components/Landing.astro';
+import Nav from '../../components/Nav.astro';
+import { useT } from '../../i18n';
+import Layout from '../../layouts/Layout.astro';
+
+const lang = 'uk';
+const t = useT(lang);
+---
+
+<Layout lang={lang} page="" title={t.meta.title} description={t.meta.description}>
+  <Nav lang={lang} page="" />
+  <Landing lang={lang} />
+  <Footer lang={lang} />
+</Layout>
