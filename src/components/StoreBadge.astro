@@ -1,0 +1,29 @@
+---
+// "Coming soon to Google Play" in the shape of a store badge. Not a link:
+// the app is not in the store yet. Black in both themes, like store badges are.
+interface Props {
+  /** The small upper line, e.g. "Скоро в". */
+  label: string;
+  class?: string;
+}
+
+const { label, class: className = '' } = Astro.props;
+---
+
+<div
+  class:list={[
+    'inline-flex items-center gap-3 rounded-xl border border-white/30 bg-[#0d0d12] py-2.5 pr-6 pl-4 text-white shadow-[0_18px_40px_-20px_rgba(0,0,0,0.6)]',
+    className,
+  ]}
+>
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M3.600 2.300 13.200 12 3.600 21.700Z" />
+    <path d="M4.700 1.900 16.600 8.800 13.900 11.300Z" opacity="0.75" />
+    <path d="M17.300 9.300 21.200 11.500a.600.600 0 0 1 0 1L17.300 14.700 14.600 12Z" opacity="0.9" />
+    <path d="M4.700 22.100 16.600 15.200 13.900 12.700Z" opacity="0.6" />
+  </svg>
+  <span class="text-left leading-none">
+    <span class="block text-[10px] font-semibold tracking-[0.12em] uppercase opacity-75">{label}</span>
+    <span class="mt-1 block text-[1.3rem] font-semibold tracking-tight">Google Play</span>
+  </span>
+</div>

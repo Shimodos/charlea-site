@@ -1,32 +1,44 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* The app's own palette (src/shared/theme.ts in charlea-mobile): warm paper
-   and coral in the light theme, deep navy in the dark one. The site follows
-   the system theme, as the app does by default. */
+   and coral in the light theme, deep navy in the dark one. The theme follows
+   the system until the visitor picks one (see layouts/Layout.astro). */
 :root {
-  --paper: #fafaf7;
+  color-scheme: light;
+  --paper: #faf8f4;
   --card: #ffffff;
-  --tint: #f1f0eb;
-  --line: #e7e5df;
+  --tint: #f1eee8;
+  --line: #e7e3da;
   --ink: #1c1b1f;
   --muted: #6b6862;
   --coral: #d23f2a;
   --coral-text: #c2371f;
   --coral-soft: #fbe7e2;
+  /* Second stop of the accent gradient in headlines. */
+  --ember: #f08a3c;
+  /* Soft light behind the hero and the phones. */
+  --glow-a: rgba(210, 63, 42, 0.2);
+  --glow-b: rgba(240, 138, 60, 0.18);
+  --glass: rgba(255, 255, 255, 0.72);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #0e1020;
-    --card: #1a1d33;
-    --tint: #242846;
-    --line: #2b3050;
-    --ink: #ffffff;
-    --muted: #a6a9c4;
-    --coral: #d23f2a;
-    --coral-text: #ff8f7a;
-    --coral-soft: #3a2026;
-  }
+.dark {
+  color-scheme: dark;
+  --paper: #090b17;
+  --card: #141729;
+  --tint: #1b1f38;
+  --line: #262b49;
+  --ink: #f4f1ee;
+  --muted: #a3a6c2;
+  --coral: #d23f2a;
+  --coral-text: #ff8f7a;
+  --coral-soft: #3a2026;
+  --ember: #ffb37a;
+  --glow-a: rgba(210, 63, 42, 0.34);
+  --glow-b: rgba(92, 84, 220, 0.26);
+  --glass: rgba(20, 23, 41, 0.66);
 }
 
 @theme inline {
@@ -42,15 +54,44 @@
   --color-coral: var(--coral);
   --color-coral-text: var(--coral-text);
   --color-coral-soft: var(--coral-soft);
+  --color-glass: var(--glass);
 }
 
 html {
   scroll-behavior: smooth;
-  color-scheme: light dark;
+  /* The pools of light reach past the edges of the screen. */
+  overflow-x: clip;
 }
 
 body {
   @apply bg-paper text-ink antialiased;
+}
+
+/* ---- atmosphere ---- */
+
+/* A blurred pool of light; position and size come from utility classes. */
+.glow {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(90px);
+  pointer-events: none;
+}
+
+.glow-a { background: var(--glow-a); }
+.glow-b { background: var(--glow-b); }
+
+/* The coloured half of a headline. */
+.accent {
+  background: linear-gradient(100deg, var(--coral-text) 10%, var(--ember) 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* The phones of the hero sink into the page instead of ending in a hard edge. */
+.fade-bottom {
+  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
 }
 
 /* ---- the voice waveform from the app icon, alive in the hero ---- */
@@ -81,21 +122,38 @@ body {
   50% { transform: scaleY(1); }
 }
 
-/* ---- page load: the hero settles in, one piece after another ---- */
+/* ---- motion ---- */
 
+/* Page load: the hero settles in, one piece after another. */
 .rise {
-  animation: rise 700ms cubic-bezier(0.22, 0.8, 0.2, 1) both;
+  animation: rise 800ms cubic-bezier(0.22, 0.8, 0.2, 1) both;
   animation-delay: calc(var(--i, 0) * 90ms);
 }
 
 @keyframes rise {
-  from { opacity: 0; transform: translateY(18px); }
+  from { opacity: 0; transform: translateY(22px); }
   to { opacity: 1; transform: none; }
+}
+
+/* Sections come up as they scroll into view (the class is set by a script in
+   Landing.astro, so without JavaScript everything is simply visible). */
+.reveal-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 800ms cubic-bezier(0.22, 0.8, 0.2, 1),
+    transform 800ms cubic-bezier(0.22, 0.8, 0.2, 1);
+}
+
+.reveal-ready [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .wave i, .rise { animation: none; }
+  .reveal-ready [data-reveal] { opacity: 1; transform: none; transition: none; }
 }
 
 /* ---- long text: the privacy policy, rendered from Markdown ---- */

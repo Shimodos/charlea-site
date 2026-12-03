@@ -21,6 +21,12 @@ The privacy policy address goes into the Google Play listing and the Data safety
 A first-time visitor whose browser is set to Ukrainian is sent from a Russian page to its
 Ukrainian twin; a language picked by hand is remembered and wins (`src/layouts/Layout.astro`).
 
+The site has a light and a dark theme. It follows the system until the visitor presses the
+button in the header; the choice is remembered. Every phone on the page carries the screen
+in both themes of the app, so the screenshots match the theme of the site
+(`src/components/Phone.astro`). The dark ones are taken in the app repository by
+`node tools/make-screenshots.mjs http://localhost:4393 dark`.
+
 ## Texts
 
 Everything shown on the landing lives in `src/i18n.ts`, in both languages. Ukrainian is
@@ -34,8 +40,10 @@ To refresh them after the app changes (from this folder, with the app checked ou
 as `transcouch-mobile`):
 
 ```powershell
-Copy-Item ..\transcouch-mobile\store\screenshots\ru\0[1-5]-*.png src\assets\shots\ru
-Copy-Item ..\transcouch-mobile\store\screenshots\uk\0[1-5]-*.png src\assets\shots\uk
+Copy-Item ..\transcouch-mobile\store\screenshots\ru\0[1-5]-*.png src\assets\shots\light\ru
+Copy-Item ..\transcouch-mobile\store\screenshots\uk\0[1-5]-*.png src\assets\shots\light\uk
+Copy-Item ..\transcouch-mobile\store\screenshots-dark\ru\0[1-5]-*.png src\assets\shots\dark\ru
+Copy-Item ..\transcouch-mobile\store\screenshots-dark\uk\0[1-5]-*.png src\assets\shots\dark\uk
 Copy-Item ..\transcouch-mobile\store\icon-512.png public\icon-512.png
 Copy-Item ..\transcouch-mobile\store\feature-graphic.png public\og.png
 Copy-Item ..\transcouch-mobile\store\privacy-policy.ru.md src\policy\privacy.ru.md

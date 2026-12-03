@@ -32,8 +32,19 @@ const ogImage = new URL('/og.png', Astro.site).href;
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png" />
     <link rel="apple-touch-icon" href="/icon-512.png" />
-    <meta name="theme-color" content="#fafaf7" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0e1020" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#090b17" media="(prefers-color-scheme: dark)" />
+
+    <!-- Theme: follow the system, remember an explicit choice. Inline so there is no flash. -->
+    <script is:inline>
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme');
+          var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+          if (dark) document.documentElement.classList.add('dark');
+        } catch (e) {}
+      })();
+    </script>
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Charlea" />
@@ -57,9 +68,19 @@ const ogImage = new URL('/og.png', Astro.site).href;
       </script>
     )}
   </head>
-  <body class="min-h-screen font-sans">
+  <body class="min-h-screen overflow-x-clip font-sans">
     <slot />
     <script is:inline>
+      var themeToggle = document.getElementById('theme-toggle');
+      if (themeToggle) {
+        themeToggle.addEventListener('click', function () {
+          var dark = document.documentElement.classList.toggle('dark');
+          try {
+            localStorage.setItem('theme', dark ? 'dark' : 'light');
+          } catch (e) {}
+        });
+      }
+
       document.querySelectorAll('[data-lang]').forEach(function (link) {
         link.addEventListener('click', function () {
           try {
