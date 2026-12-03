@@ -65,11 +65,15 @@ const chip = 'rounded-full border border-line bg-glass px-4 py-2 text-sm font-me
     </div>
 
     <!-- a fan of three phones, sinking into the page -->
-    <div class="rise fade-bottom relative mx-auto mt-14 flex h-[430px] max-w-5xl items-start justify-center px-5 sm:mt-20 sm:h-[540px]" style="--i: 4">
-      <div class="glow glow-a top-10 left-1/2 h-[26rem] w-[38rem] -translate-x-1/2" aria-hidden="true"></div>
-      <Phone {...shot('01-home')} alt={t.hero.shotHome} width={250} class="relative mt-20 -mr-10 hidden -rotate-[8deg] sm:block" />
-      <Phone {...shot('02-lesson')} alt={t.hero.shotLesson} width={290} loading="eager" class="relative z-10" />
-      <Phone {...shot('04-vocab')} alt={t.hero.shotVocab} width={250} class="relative mt-20 -ml-10 hidden rotate-[8deg] sm:block" />
+    <div class="rise relative mx-auto mt-14 max-w-5xl sm:mt-20" style="--i: 4">
+      {/* The light sits outside the masked box: a mask cuts a blur off at the
+          edge of its box, which showed as a hard line above the phones. */}
+      <div class="glow glow-a top-24 left-1/2 h-[24rem] w-[38rem] -translate-x-1/2" aria-hidden="true"></div>
+      <div class="fade-bottom relative flex h-[430px] items-start justify-center px-5 sm:h-[540px]">
+        <Phone {...shot('01-home')} alt={t.hero.shotHome} width={250} class="relative mt-20 -mr-10 hidden -rotate-[8deg] sm:block" />
+        <Phone {...shot('02-lesson')} alt={t.hero.shotLesson} width={290} loading="eager" class="relative z-10" />
+        <Phone {...shot('04-vocab')} alt={t.hero.shotVocab} width={250} class="relative mt-20 -ml-10 hidden rotate-[8deg] sm:block" />
+      </div>
     </div>
   </section>
 
